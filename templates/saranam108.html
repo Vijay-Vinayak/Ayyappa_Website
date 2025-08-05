@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <title>శరణగోష 108 - అయ్యప్ప స్వామి</title>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 15px;
+      color: #fff;
+      background:
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url("{{ url_for('static', filename='images/swamy2.jpg') }}") no-repeat center top;
+      background-size: contain;
+      background-attachment: fixed; /* keeps background fixed */
+      background-repeat: no-repeat;
+      background-color: #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating glowing circles */
+    body::before, body::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+      animation: float 8s ease-in-out infinite alternate;
+    }
+    body::before {
+      width: 160px;
+      height: 160px;
+      background: gold;
+      top: 10%;
+      left: -50px;
+      box-shadow: 0 0 40px gold;
+    }
+    body::after {
+      width: 120px;
+      height: 120px;
+      background: #d4af37;
+      bottom: 10%;
+      right: -30px;
+      box-shadow: 0 0 30px #d4af37;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); }
+      to   { transform: translateY(25px); }
+    }
+
+    h1 {
+      text-align: center;
+      color: gold;
+      font-size: 28px;
+      margin: 10px 0 20px;
+      text-shadow: 0 0 8px gold, 0 0 16px #ffd700;
+      animation: glow 2s ease-in-out infinite alternate, fadeIn 1s ease-out forwards;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 8px gold, 0 0 16px #ffd700; }
+      to   { text-shadow: 0 0 16px #ffec8b, 0 0 24px #ffd700; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    ul {
+      max-width: 900px;
+      background: rgba(0,0,0,0.6);
+      padding: 20px 25px;
+      border-left: 4px solid gold;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      font-size: 17px;
+      line-height: 1.8;
+      list-style: none;
+      animation: fadeIn 1.8s ease-out forwards;
+    }
+
+    ul li {
+      margin-bottom: 8px;
+      position: relative;
+      padding-left: 28px;
+    }
+
+    ul li::before {
+      content: "🕉️";
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    footer {
+      margin-top: 15px;
+      font-size: 14px;
+      color: gold;
+      text-align: center;
+      text-shadow: 0 0 6px rgba(255, 215, 0, 0.8);
+      animation: fadeIn 2s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+  <h1>🙏 శరణగోష 108 - అయ్యప్ప స్వామి</h1>
+  <ul>
+    <li>ఓం శ్రీ స్వామినే శరణమయ్యప్ప</li>
+    <li>హరి హర సుతనే శరణమయ్యప్ప</li>
+    <li>ఆపద్భాందవనే శరణమయ్యప్ప</li>
+    <li>అనాధరక్షకనే శరణమయ్యప్ప</li>
+    <li>అఖిలాండ కోటి బ్రహ్మాండనాయకనే శరణమయ్యప్ప</li>
+    <li>అన్నదాన ప్రభువే శరణమయ్యప్ప</li>
+    <li>అయ్యప్పనే శరణమయ్యప్ప</li>
+    <li>అరియాంగావు అయ్యావే శరణమయ్యప్ప</li>
+    <li>ఆర్చన్ కోవిల్ అరనే శరణమయ్యప్ప</li>
+    <li>కుళత్తపులై బాలకనే శరణమయ్యప్ప</li>
+    <li>ఎరుమేలి శాస్తనే శరణమయ్యప్ప</li>
+    <li>వావరుస్వామినే శరణమయ్యప్ప</li>
+    <li>కన్నిమూల మహా గణపతియే శరణమయ్యప్ప</li>
+    <li>నాగరాజవే శరణమయ్యప్ప</li>
+    <li>మాలికాపురత్త దులోకదేవి శరణమయ్యప్ప మాతాయే</li>
+    <li>కురుప్ప స్వామియే శరణమయ్యప్ప</li>
+    <li>సేవిప్ప వర్కానంద మూర్తియే శరణమయ్యప్ప</li>
+    <li>కాశివాసి యే శరణమయ్యప్ప</li>
+    <li>హరి ద్వార నివాసియే శరణమయ్యప్ప</li>
+    <li>శ్రీ రంగపట్టణ వాసియే శరణమయ్యప్ప</li>
+    <li>కరుప్పతూర్ వాసియే శరణమయ్యప్ప</li>
+    <li>గొల్లపూడి ధర్మశాస్తావే శరణమయ్యప్ప</li>
+    <li>సద్గురు నాధనే శరణమయ్యప్ప</li>
+    <li>విళాలి వీరనే శరణమయ్యప్ప</li>
+    <li>వీరమణికంటనే శరణమయ్యప్ప</li>
+    <li>ధర్మ శాస్త్రవే శరణమయ్యప్ప</li>
+    <li>శరణుగోషప్రియవే శరణమయ్యప్ప</li>
+    <li>కాంతి మలై వాసనే శరణమయ్యప్ప</li>
+    <li>పొన్నంబలవాసియే శరణమయ్యప్ప</li>
+    <li>పందళశిశువే శరణమయ్యప్ప</li>
+    <li>పందళ రాజకుమారనే శరణమయ్యప్ప</li>
+    <li>వావరిన్ తోళనే శరణమయ్యప్ప</li>
+    <li>మోహినీసుతవే శరణమయ్యప్ప</li>
+    <li>కన్ కండ దైవమే శరణమయ్యప్ప</li>
+    <li>కలియుగవరదనే శరణమయ్యప్ప</li>
+    <li>సర్వరోగ నివారణ ధన్వంతర మూర్తియే శరణమయ్యప్ప</li>
+    <li>మహిషిమర్దననే శరణమయ్యప్ప</li>
+    <li>పూర్ణ పుష్కళ నాధనే శరణమయ్యప్ప</li>
+    <li>వన్ పులి వాహననే శరణమయ్యప్ప</li>
+    <li>భక్తవత్సలనే శరణమయ్యప్ప</li>
+    <li>భూలోకనాధనే శరణమయ్యప్ప</li>
+    <li>అయిందుమలైవాసవే శరణమయ్యప్ప</li>
+    <li>శబరి గిరీశనే శరణమయ్యప్ప</li>
+    <li>ఇరుముడి ప్రియనే శరణమయ్యప్ప</li>
+    <li>అభిషేకప్రియనే శరణమయ్యప్ప</li>
+    <li>వేదప్పోరుళీనే శరణమయ్యప్ప</li>
+    <li>నిత్య బ్రహ్మ చారిణే శరణమయ్యప్ప</li>
+    <li>సర్వ మంగళదాయకనే శరణమయ్యప్ప</li>
+    <li>వీరాధివీరనే శరణమయ్యప్ప</li>
+    <li>ఓం కారప్పోరుళే శరణమయ్యప్ప</li>
+    <li>ఆనందరూపనే శరణమయ్యప్ప</li>
+    <li>భక్త చిత్తాదివాసనే శరణమయ్యప్ప</li>
+    <li>ఆశ్రితవత్స లనే శరణమయ్యప్ప</li>
+    <li>భూత గణాదిపతయే శరణమయ్యప్ప</li>
+    <li>శక్తి రూపయే శరణమయ్యప్ప</li>
+    <li>శాంతమూర్తయే శరణమయ్యప్ప</li>
+    <li>పదునేల్బాబడిక్కి అధిపతియే శరణమయ్యప్ప</li>
+    <li>ఉత్తమ పురుషవే శరణమయ్యప్ప</li>
+    <li>కట్టాళ విషరారమేనే శరణమయ్యప్ప</li>
+    <li>ఋషికుల రక్షకనే శరణమయ్యప్ప</li>
+    <li>వేదప్రియనే శరణమయ్యప్ప</li>
+    <li>ఉత్తరానక్షత్ర జాతకనే శరణమయ్యప్ప</li>
+    <li>తపోధననే శరణమయ్యప్ప</li>
+    <li>యంగళకుల దైవమే శరణమయ్యప్ప</li>
+    <li>జగన్మోహనే శరణమయ్యప్ప</li>
+    <li>మోహనరూపనే శరణమయ్యప్ప</li>
+    <li>మాధవసుతనే శరణమయ్యప్ప</li>
+    <li>యదుకులవీరనే శరణమయ్యప్ప</li>
+    <li>మామలై వాసనే శరణమయ్యప్ప</li>
+    <li>షణ్ముఖసోదర నే శరణమయ్యప్ప</li>
+    <li>వేదాంతరూపనే శరణమయ్యప్ప</li>
+    <li>శంకర సుతనే శరణమయ్యప్ప</li>
+    <li>శత్రుసంహారినే శరణమయ్యప్ప</li>
+    <li>సద్గుణమూర్తయే శరణమయ్యప్ప</li>
+    <li>పరాశక్తియే శరణమయ్యప్ప</li>
+    <li>పరాత్పరనే శరణమయ్యప్ప</li>
+    <li>పరంజ్యోతియే శరణమయ్యప్ప</li>
+    <li>హోమప్రియనే శరణమయ్యప్ప</li>
+    <li>గణపతి సోదర నే శరణమయ్యప్ప</li>
+    <li>ధర్మ శాస్త్రావే శరణమయ్యప్ప</li>
+    <li>విష్ణుసుతనే శరణమయ్యప్ప</li>
+    <li>సకల కళా వల్లభనే శరణమయ్యప్ప</li>
+    <li>లోక రక్షకనే శరణమయ్యప్ప</li>
+    <li>అమిత గుణాకరనే శరణమయ్యప్ప</li>
+    <li>అలంకార ప్రియనే శరణమయ్యప్ప</li>
+    <li>కన్ని మారై కప్పవనే శరణమయ్యప్ప</li>
+    <li>భువనేశ్వరనే శరణమయ్యప్ప</li>
+    <li>మాతాపితా గురుదైవమే శరణమయ్యప్ప</li>
+    <li>స్వామియిన్ పుంగావనమే శరణమయ్యప్ప</li>
+    <li>అళుదానదియే శరణమయ్యప్ప</li>
+    <li>అళుదామేడే శరణమయ్యప్ప</li>
+    <li>కళ్లిడ్రంకుండ్రే శరణమయ్యప్ప</li>
+    <li>కరిమలైఏ ట్రమే శరణమయ్యప్ప</li>
+    <li>కరిమలై ఎరక్కమే శరణమయ్యప్ప</li>
+    <li>పేరియాన్ వట్టమే శరణమయ్యప్ప</li>
+    <li>చెరియాన వట్టమే శరణమయ్యప్ప</li>
+    <li>పంబానదియే శరణమయ్యప్ప</li>
+    <li>పంబయిళ్ వీళ్ళక్కే శరణమయ్యప్ప</li>
+    <li>నీలిమలై యే ట్రమే శరణమయ్యప్ప</li>
+    <li>అప్పాచి మేడే శరణమయ్యప్ప</li>
+    <li>శబరిపీటమే శరణమయ్యప్ప</li>
+    <li>శరం గుత్తి ఆలే శరణమయ్యప్ప</li>
+    <li>భస్మకుళమే శరణమయ్యప్ప</li>
+    <li>పదునేట్టాం బడియే శరణమయ్యప్ప</li>
+    <li>నెయ్యీభి షేకప్రియనే శరణమయ్యప్ప</li>
+    <li>కర్పూర జ్యోతియే శరణమయ్యప్ప</li>
+    <li>జ్యోతిస్వరూపనే శరణమయ్యప్ప</li>
+    <li>మకర జ్యోతియే శరణమయ్యప్ప</li>
+    <li>ఓం హరి హర సుతనే ఆనంద చిత్తన్ అయ్యప్ప స్వామినే శరణమయ్యప్ప</li>
+  </ul>
+  <footer>🛕 స్వామి శరణం – అయ్యప్ప శరణం | Designed by Borra Vijay Vinayak</footer>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🪔 Swamiye Saranam Ayyappa</title>
+<link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle, rgba(255,248,225,0.95), rgba(255,224,224,0.7));
+  display: flex; flex-direction: column; align-items: center;
+}
+
+h1 {
+  font-size: 2.5em;
+  margin: 25px 0 5px;
+  background: linear-gradient(90deg, #ffd700, #fff6a9, #ffd700);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 4s linear infinite;
+  text-shadow: 1px 1px 4px #7d5a0d;
+}
+@keyframes shine { to { background-position: -200% center; } }
+
+.tat-tvam-asi {
+  font-size: 3em;
+  color: #FFD700;
+  text-shadow: 1px 1px 0 #b8860b, -1px -1px 0 #b8860b;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+.tat-subtitle {
+  font-size: 1em;
+  color: #4e342e;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.halo-wrapper { position: relative; margin-bottom: 20px; }
+.halo {
+  position: absolute; top: 50%; left: 50%;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(255,215,0,0.4) 0%, rgba(255,215,0,0) 60%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: haloPulse 4s infinite alternate;
+}
+@keyframes haloPulse {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+}
+.center-swamy-img {
+  width: 160px; height: 160px; border-radius: 50%;
+  border: 4px solid gold; object-fit: cover;
+  animation: glowPulse 3s infinite alternate;
+  z-index:2;
+}
+@keyframes glowPulse {
+  0% { box-shadow: 0 0 15px gold; }
+  100% { box-shadow: 0 0 30px gold; }
+}
+.gold-divider {
+  width: 60%; height: 3px;
+  background: linear-gradient(to right, gold, transparent, gold);
+  margin: 8px 0 15px;
+  border-radius: 2px;
+}
+
+.info-row {
+  display: flex; gap: 12px;
+  margin: 10px 0 20px;
+  flex-wrap: wrap; justify-content: center;
+}
+
+#clock, #countdown {
+  padding: 6px 12px;
+  border: 2px solid gold;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.3);
+  color: #6a1b9a;
+  font-weight: 500;
+  font-size: 15px;
+  animation: pulseGlow 2s infinite alternate;
+}
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 8px gold; }
+  100% { box-shadow: 0 0 16px gold; }
+}
+
+.weather-box {
+  width: 90%; max-width: 300px;
+  margin: 10px auto 20px;
+  border: 2px solid gold; border-radius: 10px;
+  box-shadow: 0 0 15px gold;
+  background: rgba(255,255,255,0.5);
+}
+.weatherwidget-io {
+  width: 100% !important;
+  display: block !important;
+  height: auto !important;
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 20px; width: 90%; max-width: 1100px;
+  margin-bottom: 40px;
+}
+.card {
+  background: rgba(255,255,255,0.95);
+  border-radius:16px;
+  padding:20px;
+  text-align:center;
+  border:2px solid gold;
+  color:#333;
+  text-decoration:none;
+  box-shadow:0 6px 18px rgba(0,0,0,0.1);
+  transition:transform .3s, box-shadow .3s;
+  cursor: pointer;
+}
+.card:hover {
+  transform:translateY(-6px) scale(1.05);
+  box-shadow:0 12px 30px rgba(123,31,162,0.3);
+}
+.card h2 { font-size:1.2em; color:#8e24aa; margin-bottom:8px; }
+.card p { font-size:0.9em; color:#555; }
+
+footer {
+  width:100%;
+  background:linear-gradient(to right,#8e24aa,#6a1b9a);
+  color:#fff; text-align:center;
+  padding:12px; font-size:14px;
+}
+
+.login-status {
+  margin:10px 0 15px; font-size:16px;
+}
+.login-status a {
+  color:#6a1b9a; font-weight:bold; text-decoration:none;
+}
+#music-toggle {
+  position:fixed; top:20px; right:20px;
+  font-size:22px; background:none; border:none;
+  color:gold; cursor:pointer; z-index:10;
+}
+</style>
+</head>
+<body>
+
+<!-- Music toggle -->
+<button id="music-toggle" onclick="toggleMusic()">
+  <i id="music-icon" class="fas fa-volume-up"></i>
+</button>
+<audio id="background-music" autoplay loop hidden>
+  <source src="{{ url_for('static', filename='audio/ayyappa_song.mp3.mpeg') }}" type="audio/mpeg">
+</audio>
+
+<h1>🕉️ Swamiye Saranam Ayyappa 🕉️</h1>
+<div class="tat-tvam-asi">✨ <strong>तत्वमसि</strong> ✨</div>
+<div class="tat-subtitle">Om Sri Swamiye Saranam Ayyappa</div>
+
+<div class="halo-wrapper">
+  <div class="halo"></div>
+  <img src="{{ url_for('static', filename='images/swamy2.jpg') }}" alt="Ayyappa Swamy" class="center-swamy-img">
+</div>
+
+<div class="gold-divider"></div>
+
+<!-- Info row: clock + countdown -->
+<div class="info-row">
+  <div id="clock">🕰 Loading time...</div>
+  <div id="countdown"> Loading countdown...</div>
+</div>
+
+
+
+
+<div class="card-container">
+  <a href="/story" class="card"><h2>📖 Ayyappa Story</h2><p>Learn the divine life & purpose of Manikanta Swamy.</p></a>
+  <a href="/songs" class="card"><h2>🎵 Bhakti Songs</h2><p>Soulful Telugu devotional bhajans.</p></a>
+  <a href="/mantras" class="card"><h2>🖉️ Harivarasanam</h2><p>Peaceful mantra for nightly devotion.</p></a>
+  <a href="/108saranam" class="card"><h2>✨ 108 Saranam</h2><p>Chant & surrender at His feet.</p></a>
+  <a href="/18steps" class="card"><h2>🨔 18 Steps</h2><p>Pathinettam Padi: meaning & significance.</p></a>
+  <a href="/gallery" class="card"><h2>🖼️ Gallery</h2><p>See sacred images & pilgrim moments.</p></a>
+  <a href="/location" class="card"><h2>📍 Temple Location</h2><p>Sabarimala & nearby holy spots.</p></a>
+  <a href="/poojavidhanam" class="card"><h2>🨔 Pooja Vidhanam</h2><p>Daily rituals & pilgrim guide.</p></a>
+  <a href="/festivals" class="card"><h2>🗓 Festivals</h2><p>Annual sacred celebrations.</p></a>
+  <a href="/train" class="card"><h2>🚆 Train Booking</h2><p>Book train tickets to Sabarimala via IRCTC.</p></a>
+  <a href="/guide" class="card"><h2>🗌 Pilgrim Guide</h2><p>Complete guide for your sacred pilgrimage.</p></a>
+  <a href="/contact" class="card"><h2>📞 Contact & Helpline</h2><p>Temple info & emergency help lines.</p></a>
+</div>
+
+<div class="login-status">
+  {% if session.get('username') %}
+    👤 Logged in as: <strong>{{ session['username'] }}</strong> | <a href="{{ url_for('logout') }}">Logout</a>
+  {% else %}
+    <a href="{{ url_for('login') }}">🔐 Pilgrim Login</a>
+  {% endif %}
+</div>
+
+
+<footer>
+  🪔 © {{ year if year else "2025" }} Ayyappa Swamy Devotional Site | Designed by Borra Vijay Vinayak
+</footer>
+
+<script>
+function toggleMusic(){
+  var music=document.getElementById('background-music');
+  var icon=document.getElementById('music-icon');
+  if(music.paused){
+    music.play(); icon.classList.remove('fa-volume-mute'); icon.classList.add('fa-volume-up');
+  } else{
+    music.pause(); icon.classList.remove('fa-volume-up'); icon.classList.add('fa-volume-mute');
+  }
+}
+function updateClock() {
+  const now=new Date();
+  document.getElementById('clock').innerHTML='🕰 '+now.toLocaleTimeString();
+}
+setInterval(updateClock,1000); updateClock();
+function updateCountdown() {
+  const target=new Date('January 14, 2026 00:00:00'); 
+  const now=new Date();
+  const diff=target-now;
+  if(diff<=0){document.getElementById('countdown').innerHTML='🎉 Festival is today!'; return;}
+  const d=Math.floor(diff/(1000*60*60*24));
+  const h=Math.floor((diff/(1000*60*60))%24);
+  const m=Math.floor((diff/1000/60)%60);
+  const s=Math.floor((diff/1000)%60);
+  document.getElementById('countdown').innerHTML=`🕉️ Makara Jyothi in ${d}d ${h}h ${m}m ${s}s`;
+}
+setInterval(updateCountdown,1000); updateCountdown();
+</script>
+<script>
+!function(d,s,id){
+  var js,fjs=d.getElementsByTagName(s)[0];
+  if(!d.getElementById(id)){
+    js=d.createElement(s);js.id=id;
+    js.src='https://weatherwidget.io/js/widget.min.js';
+    fjs.parentNode.insertBefore(js,fjs);
+  }
+}(document,'script','weatherwidget-io-js');
+</script>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- must-have for mobile -->
+<title>🗓 Festivals | Swamiye Saranam Ayyappa</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: url('{{ url_for('static', filename='images/swamy4.jpeg') }}') no-repeat center center fixed;
+    background-size: cover;
+    background-blend-mode: overlay;
+    background-color: rgba(255,248,225,0.9);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .navbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.8);
+    border-bottom: 2px solid gold;
+    padding: 10px;
+    margin-bottom: 20px;
+    z-index: 3;
+  }
+  .navbar a {
+    text-decoration: none;
+    color: #6a1b9a;
+    font-weight: 500;
+    padding: 8px 12px;
+    margin: 4px;
+    border-radius: 8px;
+    transition: background 0.3s, color 0.3s;
+    font-size: 0.95em;
+  }
+  .navbar a:hover {
+    background: gold;
+    color: white;
+  }
+  .navbar a.active {
+    background: #8e24aa;
+    color: white;
+  }
+
+  h1 {
+    text-align: center;
+    color: gold;
+    margin: 20px 10px 10px;
+    text-shadow: 1px 1px 4px #8e24aa;
+    font-size: 1.8em;
+  }
+
+  .festivals-list {
+    width: 90%;
+    max-width: 700px;
+    margin: 0 auto 20px;
+    background: rgba(255,255,255,0.92);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  }
+  .festivals-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .festivals-list li {
+    font-size: 1em;
+    color: #4a0072;
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    background: rgba(255, 215, 0, 0.2);
+    border-radius: 6px;
+  }
+
+  footer {
+    text-align: center;
+    margin: 10px 0 20px;
+    color: #555;
+    font-size: 13px;
+  }
+
+  /* Mobile tweaks */
+  @media (max-width: 600px) {
+    .navbar a {
+      font-size: 0.85em;
+      padding: 6px 10px;
+    }
+    h1 {
+      font-size: 1.5em;
+    }
+    .festivals-list {
+      padding: 15px;
+    }
+    .festivals-list li {
+      font-size: 0.95em;
+    }
+  }
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="/">Home</a>
+  <a href="/story">Story</a>
+  <a href="/songs">Songs</a>
+  <a href="/mantras">Harivarasanam</a>
+  <a href="/108saranam">108 Saranam</a>
+  <a href="/18steps">18 Steps</a>
+  <a href="/gallery">Gallery</a>
+  <a href="/location">Location</a>
+  <a href="/poojavidhanam">Pooja</a>
+  <a href="/festivals" class="active">Festivals</a>
+</nav>
+
+<h1>🗓 Annual Festivals</h1>
+
+<div class="festivals-list">
+  <ul>
+    {% for fest in festivals %}
+      <li>{{ fest.name }} - {{ fest.date }}</li>
+    {% endfor %}
+  </ul>
+</div>
+
+<footer>© {{ year if year else "2025" }} Ayyappa Swamy Devotional Site | Designed by Borra Vijay Vinayak</footer>
+</body>
+</html>

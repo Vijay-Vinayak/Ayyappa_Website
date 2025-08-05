@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lord Ayyappa Story | Swamiye Saranam Ayyappa</title>
+<link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(270deg, #fff8e1, #ffe0e0, #fff8e1);
+    background-size: 600% 600%;
+    animation: gradientBG 15s ease infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #333;
+    padding: 20px 10px 40px;
+  }
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  h1 {
+    font-family: 'Sacramento', cursive;
+    font-size: 2.4em;
+    color: #7b1fa2;
+    margin: 20px 0 10px;
+    text-align: center;
+  }
+  .subtitle {
+    font-size: 1em;
+    color: #4e342e;
+    margin-bottom: 18px;
+    text-align: center;
+    max-width: 90%;
+  }
+  .center-swamy-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid gold;
+    object-fit: cover;
+    box-shadow: 0 0 15px gold, 0 0 30px gold;
+    animation: glowPulse 2.5s infinite alternate;
+    margin-bottom: 20px;
+  }
+  @keyframes glowPulse {
+    0% { box-shadow: 0 0 10px gold, 0 0 20px gold; }
+    100% { box-shadow: 0 0 20px gold, 0 0 40px gold; }
+  }
+  .lang-selector {
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .lang-selector a {
+    text-decoration: none;
+    color: gold;
+    font-weight: 600;
+    font-size: 0.9em;
+    border: 2px solid gold;
+    padding: 5px 10px;
+    border-radius: 20px;
+    transition: background 0.3s, color 0.3s;
+  }
+  .lang-selector a:hover {
+    background: gold;
+    color: #fff;
+  }
+  .story-container {
+    width: 95%;
+    max-width: 800px;
+  }
+  .card {
+    background: #fffef9;
+    border: 2px solid gold;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+  .card h2 {
+    font-size: 1.4em;
+    color: gold;
+    margin-bottom: 8px;
+    font-family: 'Sacramento', cursive;
+    text-align: center;
+  }
+  .card p {
+    font-size: 0.95em;
+    line-height: 1.6em;
+    text-align: justify;
+    margin-bottom: 8px;
+  }
+  footer {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #888;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<h1>🙏 Swamiye Saranam Ayyappa</h1>
+<div class="subtitle">The divine story of Lord Ayyappa (Manikanta Swamy)</div>
+<img src="{{ url_for('static', filename='images/swamy2.jpg') }}" alt="Ayyappa Swamy" class="center-swamy-img">
+
+<div class="lang-selector">
+  <a href="?lang=english">English</a>
+  <a href="?lang=telugu">తెలుగు</a>
+  <a href="?lang=malayalam">Malayalam</a>
+  <a href="?lang=tamil">Tamil</a>
+</div>
+
+<div class="story-container">
+  <div class="card">
+    {% if lang == 'telugu' %}
+    <h2>📜 అయ్యప్ప స్వామి యొక్క దివ్య కథ</h2>
+    <p>🕉️✨ శివుడు మరియు విష్ణువు మోహిని అవతారంతో కలసి పుట్టిన హరిహర పుత్రుడు మనికంఠుడు, భూలోకంలోని ఆధ్యాత్మిక చరిత్రలో అత్యంత పవిత్రమైన రూపం...</p>
+    <p>🌿 సముద్రమథనంలో మోహినిగా విష్ణువు శివుడితో కలిసాడు, వీరి నుండి మనికంఠుడు పుట్టాడు...</p>
+    <p>🏰 పండల రాజు పాంపా నది ఒడ్డున మనికంఠుడిని కనుగొని దత్తత తీసుకున్నాడు...</p>
+    <p>⚔️ మహిషి సంహారం చేసి ఆమెకు మోక్షం ప్రసాదించాడు...</p>
+    <p>🐅 తిరిగి పులిపై కూర్చుని రావడం చూసి అందరూ ఆశ్చర్యపడ్డారు...</p>
+    <p>🛕 సబరిమలలో నైష్టిక బ్రహ్మచారి అయ్యాడు...</p>
+    <p>🌸✨ 41 రోజులు ఉపవాసం, ఇరుముడి కట్టు, 18 మెట్లు...</p>
+    <p>🙏 “స్వామియే శరణం అయ్యప్ప”.</p>
+
+    {% elif lang == 'malayalam' %}
+    <h2>📜 അയ്യപ്പസ്വാമിയുടെ ദിവ്യ കഥ</h2>
+    <p>🕉️✨ ശിവനും വിഷ്ണുവും ചേർന്ന് ഹരിഹരപുത്രനായ മണികണ്ഠൻ ജനിച്ചു...</p>
+    <p>🏰 പന്തളം രാജാവ് മണികണ്ഠനെ കണ്ടെത്തി വളർത്തി...</p>
+    <p>⚔️ മഹിഷിയെ തോൽപ്പിച്ച് അവളെ മോക്ഷത്തിലേക്ക് എത്തിച്ചു...</p>
+    <p>🐅 പുലിയെ ആലിങ്ങിച്ചു തിരിച്ചു വന്നു...</p>
+    <p>🛕 സബരിമല ക്ഷേത്രം പണിതു...</p>
+    <p>🌸✨ 41 ദിവസം വ്രതം, ഇരുമുടി, 18 പടികൾ...</p>
+    <p>🙏 “സ്വാമിയേ ശരണം അയ്യപ്പാ”.</p>
+
+    {% elif lang == 'tamil' %}
+    <h2>📜 ஐயப்பனின் தெய்வீக கதை</h2>
+    <p>🕉️✨ சிவன்-விஷ்ணு இணைந்து ஹரிஹரபுத்திரன் மணிகண்டன் பிறந்தார்...</p>
+    <p>🏰 பாண்டளம் மன்னர் மணிகண்டனை வளர்த்தார்...</p>
+    <p>⚔️ மஹிஷியை வீழ்த்தினார்...</p>
+    <p>🐅 புலியை கொண்டு திரும்பினார்...</p>
+    <p>🛕 சபரிமலை கோயில் கட்டப்பட்டது...</p>
+    <p>🌸✨ 41 நாள் விரதம், இருமுடி, 18 படிகள்...</p>
+    <p>🙏 “ஸ்வாமியே சரணம் ஐயப்பா”.</p>
+
+    {% else %}
+    <h2>📜 The Divine Story of Lord Ayyappa</h2>
+    <p>🕉️✨ Mahishi could only be defeated by a child born of Shiva & Vishnu. Vishnu became Mohini; Manikanta was born...</p>
+    <p>🏰 King Rajashekhara found Manikanta near Pampa river and raised him...</p>
+    <p>⚔️ Defeated Mahishi & granted her moksha...</p>
+    <p>🐅 Returned riding a tigress proving his divinity...</p>
+    <p>🛕 Became eternal yogi at Sabarimala...</p>
+    <p>🌸✨ 41 days Vratham, Irumudi, 18 steps...</p>
+    <p>🙏 “Swamiye Saranam Ayyappa”.</p>
+    {% endif %}
+  </div>
+</div>
+
+<footer>© 2025 Ayyappa Swamy Devotional Site | Designed by Borra Vijay Vinayak</footer>
+</body>
+</html>

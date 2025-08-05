@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- make it mobile responsive -->
+  <title>Ayyappa Swamy Photo Gallery</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: url('{{ url_for('static', filename='images/swamy4.jpeg') }}') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+      color: #fff;
+    }
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.5);
+      min-height: 100vh;
+      padding: 20px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 {
+      text-align: center;
+      color: #ffd700;
+      margin-bottom: 20px;
+      font-size: 1.8em;
+      text-shadow: 1px 1px 4px black;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 15px;
+      width: 100%;
+      max-width: 900px;
+    }
+    .photo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .gallery img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+    .download-btn {
+      margin-top: 6px;
+      text-decoration: none;
+      background-color: #6a1b9a;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.85em;
+      transition: background-color 0.3s;
+      display: none;
+    }
+    .download-btn:hover {
+      background-color: #4a0072;
+    }
+    .back {
+      margin-top: 25px;
+    }
+    .back a {
+      text-decoration: none;
+      background-color: #6a1b9a;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.95em;
+    }
+    .back a:hover {
+      background-color: #4a0072;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <h1>🖼️ Ayyappa Swamy Gallery</h1>
+    <div class="gallery">
+      <div class="photo">
+        <img src="{{ url_for('static', filename='images/swamy4.jpeg') }}" alt="Ayyappa 1" onclick="showDownload(this)">
+        <a class="download-btn" href="{{ url_for('static', filename='images/swamy4.jpeg') }}" download>⬇️ Download</a>
+      </div>
+      <div class="photo">
+        <img src="{{ url_for('static', filename='images/swamy2.jpg') }}" alt="Ayyappa 2" onclick="showDownload(this)">
+        <a class="download-btn" href="{{ url_for('static', filename='images/swamy2.jpg') }}" download>⬇️ Download</a>
+      </div>
+      <div class="photo">
+        <img src="{{ url_for('static', filename='images/swamy3.jpg') }}" alt="Ayyappa 3" onclick="showDownload(this)">
+        <a class="download-btn" href="{{ url_for('static', filename='images/swamy3.jpg') }}" download>⬇️ Download</a>
+      </div>
+      <div class="photo">
+        <img src="{{ url_for('static', filename='images/swamy5.jpg') }}" alt="Ayyappa 4" onclick="showDownload(this)">
+        <a class="download-btn" href="{{ url_for('static', filename='images/swamy5.jpg') }}" download>⬇️ Download</a>
+      </div>
+      <div class="photo">
+        <img src="{{ url_for('static', filename='images/ayyappaa.jpg') }}" alt="Ayyappa 5" onclick="showDownload(this)">
+        <a class="download-btn" href="{{ url_for('static', filename='images/ayyappaa.jpg') }}" download>⬇️ Download</a>
+      </div>
+      <div class="photo">
+        <img src="{{ url_for('static', filename='images/vinay.jpg') }}" alt="Ayyappa 6" onclick="showDownload(this)">
+        <a class="download-btn" href="{{ url_for('static', filename='images/vinay.jpg') }}" download>⬇️ Download</a>
+      </div>
+    </div>
+    <div class="back">
+      <a href="/">⬅️ Back to Home</a>
+    </div>
+  </div>
+
+  <script>
+    function showDownload(img) {
+      document.querySelectorAll('.download-btn').forEach(btn => btn.style.display = 'none');
+      const btn = img.parentElement.querySelector('.download-btn');
+      btn.style.display = 'inline-block';
+    }
+  </script>
+</body>
+</html>

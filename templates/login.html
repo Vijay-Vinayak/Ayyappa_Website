@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Mobile view -->
+<title>🙏 Pilgrim Login – Ayyappa Swamy</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffe0ec, #fdf6e3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    padding: 15px;
+  }
+
+  body::before, body::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+    z-index: 0;
+  }
+  body::before {
+    width: 300px;
+    height: 300px;
+    background: #6a1b9a;
+    top: -80px;
+    right: -80px;
+  }
+  body::after {
+    width: 200px;
+    height: 200px;
+    background: #d500f9;
+    bottom: -60px;
+    left: -60px;
+  }
+
+  .login-box {
+    background: rgba(255, 255, 255, 0.95);
+    width: 100%;
+    max-width: 360px;
+    padding: 35px 25px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    animation: fadeIn 0.8s ease-out;
+  }
+
+  .login-box::before {
+    content: "🕉️";
+    font-size: 38px;
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    border-radius: 50%;
+    padding: 10px;
+    color: #6a1b9a;
+    border: 2px solid #6a1b9a;
+  }
+
+  h2 {
+    color: #6a1b9a;
+    margin-top: 18px;
+    margin-bottom: 25px;
+    font-size: 20px;
+  }
+
+  .ayyappa-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 2px solid gold;
+    padding: 4px;
+    background: white;
+    margin-bottom: 12px;
+    object-fit: cover;
+    box-shadow: 0 0 12px gold;
+    animation: glow 2s infinite alternate;
+  }
+
+  @keyframes glow {
+    from { box-shadow: 0 0 8px gold, 0 0 16px gold; }
+    to   { box-shadow: 0 0 16px #ffd700, 0 0 24px #ffd700; }
+  }
+
+  input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: border-color 0.3s;
+  }
+
+  input[type="text"]:focus, input[type="password"]:focus {
+    outline: none;
+    border-color: #6a1b9a;
+  }
+
+  input[type="submit"] {
+    width: 100%;
+    background: linear-gradient(90deg, #6a1b9a, #9c27b0);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(106, 27, 154, 0.4);
+  }
+
+  .flash {
+    margin-bottom: 12px;
+    font-weight: bold;
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .flash.success { background: #d4edda; color: #155724; }
+  .flash.danger  { background: #f8d7da; color: #721c24; }
+  .flash.warning { background: #fff3cd; color: #856404; }
+  .flash.info    { background: #d1ecf1; color: #0c5460; }
+
+  .back {
+    margin-top: 14px;
+  }
+  .back a {
+    text-decoration: none;
+    color: #6a1b9a;
+    font-weight: 500;
+    font-size: 13px;
+    transition: color 0.3s;
+  }
+  .back a:hover { color: #4a1272; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+  <div class="login-box">
+    <img src="{{ url_for('static', filename='images/god.jfif') }}" alt="Ayyappa Swamy" class="ayyappa-img">
+    <h2>Login as Devotee</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+      <input type="text" name="username" placeholder="Your Username" required />
+      <input type="password" name="password" placeholder="Your Password" required />
+      <input type="submit" value="Login to Portal" />
+    </form>
+
+    <div class="back">
+      <a href="{{ url_for('register') }}">📝 New Pilgrim? Register here</a>
+    </div>
+  </div>
+</body>
+</html>

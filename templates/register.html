@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🙏 Pilgrim Registration – Ayyappa Swamy</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #f5e7e0, #fff0f5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 15px;
+  }
+
+  .register-box {
+    background: #fff;
+    padding: 30px 20px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+    position: relative;
+  }
+
+  .register-box::before {
+    content: "🕉️";
+    font-size: 36px;
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #fff;
+    border-radius: 50%;
+    padding: 8px;
+    color: #6a1b9a;
+    border: 2px solid #6a1b9a;
+  }
+
+  h2 {
+    color: #6a1b9a;
+    margin-top: 25px;
+    margin-bottom: 20px;
+    font-size: 20px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+
+  input[type="submit"] {
+    width: 100%;
+    background: #6a1b9a;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  input[type="submit"]:hover {
+    background: #4a1272;
+  }
+
+  .flash {
+    margin-bottom: 12px;
+    font-weight: bold;
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .flash.success { background-color: #d4edda; color: #155724; }
+  .flash.danger  { background-color: #f8d7da; color: #721c24; }
+  .flash.warning { background-color: #fff3cd; color: #856404; }
+  .flash.info    { background-color: #d1ecf1; color: #0c5460; }
+
+  .back {
+    margin-top: 15px;
+  }
+
+  .back a {
+    text-decoration: none;
+    color: #6a1b9a;
+    font-weight: 500;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .back a:hover {
+    color: #4a1272;
+  }
+</style>
+</head>
+<body>
+<div class="register-box">
+  <h2>Register as a Devotee</h2>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST">
+  <input type="text" name="username" placeholder="Choose a Username" required />
+  <input type="email" name="email" placeholder="Your Email Address" required />
+  <input type="text" name="phone" placeholder="Your Phone Number" required />
+  <input type="password" name="password" placeholder="Set a Password" required />
+  <input type="submit" value="Register & Join" />
+</form>
+
+
+  <div class="back">
+    <a href="{{ url_for('login') }}">🔒 Already registered? Login</a>
+  </div>
+</div>
+</body>
+</html>

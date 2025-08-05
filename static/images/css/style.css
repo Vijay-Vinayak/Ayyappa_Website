@@ -1,0 +1,21 @@
+.ayyappa-banner {
+  display: block;
+  width: 100%;
+  max-width: 450px;           /* adjust this if you want bigger/smaller */
+  height: auto;              /* keeps original aspect ratio */
+  margin: 20px auto;
+  border: 5px solid gold;
+  border-radius: 18px;
+  box-shadow: 0 0 25px gold;
+  animation: glow 2s infinite alternate, fadeIn 1s ease-out forwards;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 20px gold, 0 0 30px gold; }
+  to   { box-shadow: 0 0 30px #ffd700, 0 0 40px #ffd700; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
